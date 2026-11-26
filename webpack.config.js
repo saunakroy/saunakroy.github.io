@@ -6,8 +6,9 @@ module.exports = {
   entry: './src/index.js',
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'bundle.js',
-    publicPath: '/'
+    filename: '[name].[contenthash:8].js',
+    publicPath: '/',
+    clean: true
   },
   devServer: {
     static: {
@@ -57,14 +58,6 @@ module.exports = {
     }),
     new CopyWebpackPlugin({
       patterns: [
-        {
-          from: 'public/images',
-          to: 'images'
-        },
-        {
-          from: 'public/*.pdf',
-          to: '[name][ext]'
-        },
         {
           from: 'public/404.html',
           to: '404.html'
