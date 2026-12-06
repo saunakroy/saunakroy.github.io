@@ -11,7 +11,10 @@ const sections = [
 function Project({ project }) {
   return (
     <article className="project-entry">
-      <div className="entry-meta mono">{project.category}</div>
+      <div className="project-meta">
+        <span className="entry-meta mono">{project.category}</span>
+        <span className="project-context">{project.context}</span>
+      </div>
       <h3>
         <a href={project.href} target="_blank" rel="noopener noreferrer">{project.title}</a>
       </h3>
@@ -28,7 +31,9 @@ function Project({ project }) {
 }
 
 function App() {
+  const layout = useRef(null);
   const content = useRef(null);
+  const progressLabel = useRef(null);
   const [activeSection, setActiveSection] = useState('introduction');
 
   useEffect(() => {
@@ -44,6 +49,13 @@ function App() {
       const isPanelScrolling = getComputedStyle(panel).overflowY === 'auto';
       const top = isPanelScrolling ? panel.getBoundingClientRect().top : 0;
       const height = isPanelScrolling ? panel.clientHeight : window.innerHeight;
+      const scrollTop = isPanelScrolling ? panel.scrollTop : window.scrollY;
+      const scrollRange = isPanelScrolling
+        ? panel.scrollHeight - panel.clientHeight
+        : document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollRange > 0 ? Math.min(1, Math.max(0, scrollTop / scrollRange)) : 0;
+      layout.current.style.setProperty('--reading-progress', progress);
+      progressLabel.current.textContent = `${Math.round(progress * 100).toString().padStart(2, '0')}%`;
       let current = sections[0].id;
       for (const section of sections) {
         if (document.getElementById(section.id).getBoundingClientRect().top <= top + height * 0.3) {
@@ -56,11 +68,14 @@ function App() {
       if (frame === null) frame = requestAnimationFrame(updateSection);
     };
     updateSection();
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    panel.querySelectorAll('.content-section').forEach(section => resizeObserver.observe(section));
     panel.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
     return () => {
       if (frame !== null) cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
       panel.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
@@ -68,13 +83,18 @@ function App() {
   }, []);
 
   return (
-    <div className="portfolio-layout">
+    <div className="portfolio-layout" ref={layout}>
       <a className="skip-link" href="#main">Skip to content</a>
+      <div className="reading-rail" aria-hidden="true">
+        <span className="rail-caption mono">READ</span>
+        <div className="rail-track"><span className="rail-position" /></div>
+        <span className="rail-value mono" ref={progressLabel}>00%</span>
+      </div>
       <header className="identity-panel">
         <div>
-          <a className="monogram" href="#introduction" aria-label="Saunak Roy, introduction">sr<span>.</span></a>
-          <h1>Saunak Roy<span>.</span></h1>
-          <p className="identity-subtitle">Computer Science & Mathematics</p>
+          <a className="monogram" href="#introduction" aria-label="Saunak Roy, introduction">sr</a>
+          <h1>Saunak Roy</h1>
+          <p className="identity-subtitle">Computer Science & Mathematics Student</p>
           <p className="identity-university">University of Maryland, College Park</p>
           <nav className="section-nav" aria-label="Section navigation">
             {sections.map(section => (
@@ -87,7 +107,7 @@ function App() {
           </nav>
         </div>
         <div id="contact" className="identity-contact">
-          <a className="contact-email" href="mailto:saunakr@umd.edu">saunakr@umd.edu</a>
+          <a className="contact-email" href="mailto:saunakr769@gmail.com">saunakr769@gmail.com</a>
           <div className="social-links">
             {socialLinks.map(link => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>

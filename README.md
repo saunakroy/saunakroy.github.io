@@ -24,6 +24,6 @@ The introduction, résumé experience, project descriptions, and external links 
 
 The `/projects` URL and the existing GitHub Pages 404 redirect both resolve to the homepage's work section. Navigation regression tests cover these links and query parameters.
 
-The desktop content panel is keyboard-focusable and supports native anchor navigation. Reduced-motion preferences disable smooth scrolling and transitions. No decorative graphic, animation runtime, or portrait is loaded by the page.
+The desktop content panel is keyboard-focusable and supports native anchor navigation. A reading-position ruler tracks scrolling, and project focus frames work with both pointer and keyboard input. A short CSS fade runs on arrival; reduced-motion preferences disable the fade, smooth scrolling, and transitions. No animation library or portrait is loaded by the page.
 
 Local résumés (`public/*.pdf`) and images (`public/images/`) are ignored by Git and excluded from the production build. The site builds without these files.

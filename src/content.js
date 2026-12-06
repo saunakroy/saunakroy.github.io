@@ -46,6 +46,13 @@ export const experiences = [
 
 export const selectedProjects = [
   {
+    category: 'SOFTWARE ENGINEERING', context: 'Obsidian plugin',
+    title: 'Research Inbox',
+    description: 'Built an Obsidian plugin for capturing arXiv papers as Markdown notes, organizing them by research project, and managing a reading queue. Includes metadata lookup, reading reviews, and local relevance ranking to help decide what to read next.',
+    tools: ['TypeScript', 'Obsidian API', 'Markdown'],
+    href: 'https://community.obsidian.md/plugins/research-inbox', linkLabel: 'View Obsidian plugin',
+  },
+  {
     category: 'COMPUTER VISION', context: 'ML capstone',
     title: '3D Gaussian Splatting for Novel View Synthesis',
     description: 'Explored improving 3D Gaussian Splatting with sparse input views, combining diffusion models and monocular depth cues to improve novel-view synthesis.',
